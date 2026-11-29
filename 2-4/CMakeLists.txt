@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.16)
+project(deskew_book LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(MSVC)
+    add_compile_options(/utf-8)
+endif()
+
+if(NOT OpenCV_DIR)
+    set(OpenCV_DIR "D:/opencv/build" CACHE PATH "OpenCV build dir")
+endif()
+find_package(OpenCV REQUIRED)
+
+add_executable(deskew_book src/main.cpp)
+target_link_libraries(deskew_book PRIVATE ${OpenCV_LIBS})
